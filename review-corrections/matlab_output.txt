@@ -1,0 +1,27 @@
+Geometry: d1 = 3.04 m, d2 = 3.40 m, d3 = 1.10 m; angles 9.5 / 28.1 deg; Lambertian order 20.0
+VLC mean SNR at P = 0 dBm: UE1 10.8 dB, UE2 -11.4 dB
+RF noise -91.0 dBm; relay-link mean SNR 29.7 dB (Prel = -20.0 dBm)
+[Warning: Graphics acceleration hardware is unavailable. Graphics quality and
+performance might be diminished. See <a
+href="https://www.mathworks.com/support/requirements/matlab-system-requirements.html">MATLAB
+System Requirements</a>.] 
+[> In alternatePrintPath
+In print (line 56)
+In fd_co_noma_aoi>saveFig (line 419)
+In fd_co_noma_aoi (line 87)
+In command_0bb54a30_4b6b_490e_8019_0f1639f3e249 (line 1)] 
+Fig. C: no relay beats the proposed scheme from P = 18 dBm (p_b = 0.3)
+Fig. C: EWSAoI analysis vs simulation, max relative gap 0.25 %
+
+Fig. B (P = 15 dBm): EWSAoI at p_b = 0 / 0.5 / 0.9
+  Proposed FD  1.501 / 1.502 / 1.502
+  HD           2.003 / 2.003 / 2.003
+  RF-only FD   1.505 / 1.505 / 1.505
+  VLC-only FD  1.504 / 1.512 / 1.519
+  No relay     1.311 / 2.121 / 8.600
+Fig. D: P = 5 dBm, best alpha_1 = 0.30 (EWSAoI 1.534)
+Fig. D: P = 10 dBm, best alpha_1 = 0.30 (EWSAoI 1.506)
+Fig. D: P = 15 dBm, best alpha_1 = 0.30 (EWSAoI 1.501)
+Fig. E: RF-only EWSAoI at 30 / 110 dB suppression: 66.017 / 1.505 (proposed 1.501)
+Fig. F: proposed EWSAoI at Prel = -50 / 10 dBm: 1.665 / 1.501 (no relay 1.658)
+Saved 6 open figure(s).
