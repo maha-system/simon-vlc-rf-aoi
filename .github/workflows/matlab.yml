@@ -1,0 +1,93 @@
+name: Run MATLAB simulation
+
+# Runs fd_co_noma_aoi.m in MATLAB on GitHub's servers and saves the figures
+# and the MATLAB output. MATLAB is licensed automatically because this
+# repository is public.
+#
+# It runs:
+#   - on every push to any branch that changes a .m file or this workflow
+#   - by hand: Actions tab > "Run MATLAB simulation" > Run workflow
+#     (pick the branch, and optionally fewer Monte Carlo slots for a quick test)
+
+on:
+  push:
+    branches: ['**']
+    paths: ['**.m', '.github/workflows/matlab.yml']
+  workflow_dispatch:
+    inputs:
+      nmc:
+        description: 'Monte Carlo slots (leave empty to use the value in the code; 2e4 gives a quick test run)'
+        required: false
+        default: ''
+
+permissions:
+  contents: read
+
+concurrency:
+  group: matlab-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    steps:
+      - name: Check out the code
+        uses: actions/checkout@v4
+
+      - name: Use fewer Monte Carlo slots (manual runs only)
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.nmc != '' }}
+        env:
+          NMC: ${{ inputs.nmc }}
+        run: |
+          if ! [[ "$NMC" =~ ^[0-9]+(\.[0-9]+)?([eE][0-9]+)?$ ]]; then
+            echo "::error::Monte Carlo slots must be a number such as 20000 or 2e4"; exit 1
+          fi
+          sed -E -i "s/^(\s*(p\.)?Nmc\s*=\s*)[0-9.eE+]+;/\1${NMC};/" fd_co_noma_aoi.m
+          grep -nE "Nmc\s*=" fd_co_noma_aoi.m
+
+      - name: Set up MATLAB
+        uses: matlab-actions/setup-matlab@v3
+        with:
+          release: latest
+          # gamrnd needs the Statistics and Machine Learning Toolbox
+          products: MATLAB Statistics_and_Machine_Learning_Toolbox
+          cache: true
+
+      - name: Run fd_co_noma_aoi
+        uses: matlab-actions/run-command@v3
+        with:
+          command: >-
+            diary('matlab_output.txt');
+            fd_co_noma_aoi;
+            figs = findall(groot, 'Type', 'figure');
+            for k = 1:numel(figs), exportgraphics(figs(k), sprintf('figure_%02d.png', figs(k).Number), 'Resolution', 200); end;
+            fprintf('Saved %d open figure(s).\n', numel(figs));
+            diary('off');
+
+      - name: Save figures and output
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: matlab-results-${{ github.ref_name }}-${{ github.run_number }}
+          path: |
+            *.png
+            matlab_output.txt
+          if-no-files-found: warn
+
+      - name: Write a summary
+        if: always()
+        run: |
+          {
+            echo "## MATLAB run on \`${GITHUB_REF_NAME}\`"
+            echo
+            echo "Figures and the full MATLAB output are under **Artifacts** at the bottom of this page."
+            echo
+            echo "Figures saved:"
+            ls -1 *.png 2>/dev/null | sed 's/^/- /' || echo "- none"
+            echo
+            echo "Last lines of the MATLAB output:"
+            echo '```'
+            tail -n 40 matlab_output.txt 2>/dev/null || echo "(no output file)"
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
