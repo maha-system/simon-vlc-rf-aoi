@@ -21,7 +21,7 @@ on:
         default: ''
 
 permissions:
-  contents: read
+  contents: write   # to save the figures on the "results" branch
 
 concurrency:
   group: matlab-${{ github.ref }}
@@ -74,6 +74,43 @@ jobs:
             *.png
             matlab_output.txt
           if-no-files-found: warn
+
+      - name: Publish figures to the results branch
+        if: success()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SRC_BRANCH: ${{ github.ref_name }}
+          SRC_SHA: ${{ github.sha }}
+        run: |
+          set -e
+          ws="$PWD"
+          name="${SRC_BRANCH//\//-}"
+          dest="$RUNNER_TEMP/results"
+          url="https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "41898299+github-actions[bot]@users.noreply.github.com"
+          if git ls-remote --exit-code --heads "$url" results >/dev/null 2>&1; then
+            git clone -q --depth 1 --branch results "$url" "$dest"
+          else
+            mkdir -p "$dest"; cd "$dest"; git init -q -b results; git remote add origin "$url"; cd "$ws"
+          fi
+          rm -rf "$dest/$name"; mkdir -p "$dest/$name"
+          cp *.png matlab_output.txt "$dest/$name/" 2>/dev/null || true
+          {
+            echo "# Figures from branch \`$SRC_BRANCH\`"
+            echo
+            echo "Commit ${SRC_SHA:0:7}, run ${GITHUB_RUN_NUMBER}, $(date -u '+%Y-%m-%d %H:%M UTC'). Full MATLAB output: [matlab_output.txt](matlab_output.txt)"
+            echo
+            for f in "$dest/$name"/*.png; do b=$(basename "$f"); echo "## $b"; echo; echo "![$b]($b)"; echo; done
+          } > "$dest/$name/README.md"
+          cd "$dest"
+          git add -A
+          git commit -q -m "Figures from $SRC_BRANCH @ ${SRC_SHA:0:7} (run ${GITHUB_RUN_NUMBER})" || { echo "No changes"; exit 0; }
+          for i in 1 2 3; do
+            git push -q origin results && exit 0
+            git pull -q --rebase origin results || true
+          done
+          exit 1
 
       - name: Write a summary
         if: always()
