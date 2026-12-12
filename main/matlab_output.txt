@@ -1,0 +1,61 @@
+
+== a1=0.20 a2=0.80: omega=2.7990 v=0.5625 u=0.9197 chi=4.00 omega*(u-v)=1.000000
+hL1=3.007e-04 hL2=1.083e-04 hL3=6.766e-04 | RF relay-link mean SNR = 102.0 dB | mean RSI = -20.0 dBm
+RF-only: RSI-to-noise = 81.0 dB | AP-UE1 RF mean SNR at P=0/30 dBm = 86.7 / 116.7 dB | AP-UE2 RF mean SNR = 80.0 / 110.0 dB
+Gamma-Gamma (8.1,4.0): CDF(end)=1.000000 (should be ~1)
+Weak      Proposed FD  max rel gap, EWSAoI analysis vs MC: 1.01 % (finite points: 16/16)
+Weak      HD           max rel gap, EWSAoI analysis vs MC: 1.46 % (finite points: 16/16)
+Weak      RF-only FD   max rel gap, EWSAoI analysis vs MC: 13.19 % (finite points: 16/16)
+Weak      VLC-only FD  max rel gap, EWSAoI analysis vs MC: 1.02 % (finite points: 16/16)
+Weak      No relay     max rel gap, EWSAoI analysis vs MC: 0.88 % (finite points: 16/16)
+Weak      UE1 BLER (>1e-5): max rel gap analysis vs MC 21.0 %
+Weak      UE2 BLER (>1e-5): max rel gap analysis vs MC 15.5 %
+Gamma-Gamma (4.2,3.0): CDF(end)=1.000000 (should be ~1)
+Moderate  Proposed FD  max rel gap, EWSAoI analysis vs MC: 3.09 % (finite points: 16/16)
+Moderate  HD           max rel gap, EWSAoI analysis vs MC: 4.37 % (finite points: 16/16)
+Moderate  RF-only FD   max rel gap, EWSAoI analysis vs MC: 13.16 % (finite points: 16/16)
+Moderate  VLC-only FD  max rel gap, EWSAoI analysis vs MC: 3.09 % (finite points: 16/16)
+Moderate  No relay     max rel gap, EWSAoI analysis vs MC: 3.20 % (finite points: 16/16)
+Moderate  UE1 BLER (>1e-5): max rel gap analysis vs MC 27.5 %
+Moderate  UE2 BLER (>1e-5): max rel gap analysis vs MC 12.7 %
+Gamma-Gamma (2.2,2.0): CDF(end)=1.000000 (should be ~1)
+Strong    Proposed FD  max rel gap, EWSAoI analysis vs MC: 8.13 % (finite points: 16/16)
+Strong    HD           max rel gap, EWSAoI analysis vs MC: 10.92 % (finite points: 16/16)
+Strong    RF-only FD   max rel gap, EWSAoI analysis vs MC: 13.19 % (finite points: 16/16)
+Strong    VLC-only FD  max rel gap, EWSAoI analysis vs MC: 8.12 % (finite points: 16/16)
+Strong    No relay     max rel gap, EWSAoI analysis vs MC: 8.41 % (finite points: 16/16)
+Strong    UE1 BLER (>1e-5): max rel gap analysis vs MC 39.3 %
+Strong    UE2 BLER (>1e-5): max rel gap analysis vs MC 32.7 %
+
+== a1=0.40 a2=0.60: omega=2.7990 v=0.5625 u=0.9197 chi=1.50 omega*(u-v)=1.000000
+hL1=3.007e-04 hL2=1.083e-04 hL3=6.766e-04 | RF relay-link mean SNR = 102.0 dB | mean RSI = -20.0 dBm
+RF-only: RSI-to-noise = 81.0 dB | AP-UE1 RF mean SNR at P=0/30 dBm = 86.7 / 116.7 dB | AP-UE2 RF mean SNR = 80.0 / 110.0 dB
+Gamma-Gamma (8.1,4.0): CDF(end)=1.000000 (should be ~1)
+Weak      Proposed FD  max rel gap, EWSAoI analysis vs MC: 1.44 % (finite points: 16/16)
+Weak      HD           max rel gap, EWSAoI analysis vs MC: 2.06 % (finite points: 16/16)
+Weak      RF-only FD   max rel gap, EWSAoI analysis vs MC: 17.12 % (finite points: 16/16)
+Weak      VLC-only FD  max rel gap, EWSAoI analysis vs MC: 1.42 % (finite points: 16/16)
+Weak      No relay     max rel gap, EWSAoI analysis vs MC: 0.61 % (finite points: 16/16)
+Weak      UE1 BLER (>1e-5): max rel gap analysis vs MC 97.7 %
+Weak      UE2 BLER (>1e-5): max rel gap analysis vs MC 40.9 %
+Gamma-Gamma (4.2,3.0): CDF(end)=1.000000 (should be ~1)
+Moderate  Proposed FD  max rel gap, EWSAoI analysis vs MC: 4.05 % (finite points: 16/16)
+Moderate  HD           max rel gap, EWSAoI analysis vs MC: 5.68 % (finite points: 16/16)
+Moderate  RF-only FD   max rel gap, EWSAoI analysis vs MC: 17.05 % (finite points: 16/16)
+Moderate  VLC-only FD  max rel gap, EWSAoI analysis vs MC: 4.03 % (finite points: 16/16)
+Moderate  No relay     max rel gap, EWSAoI analysis vs MC: 2.79 % (finite points: 16/16)
+Moderate  UE1 BLER (>1e-5): max rel gap analysis vs MC 52.4 %
+Moderate  UE2 BLER (>1e-5): max rel gap analysis vs MC 25.9 %
+Gamma-Gamma (2.2,2.0): CDF(end)=1.000000 (should be ~1)
+Strong    Proposed FD  max rel gap, EWSAoI analysis vs MC: 9.56 % (finite points: 16/16)
+Strong    HD           max rel gap, EWSAoI analysis vs MC: 12.77 % (finite points: 16/16)
+Strong    RF-only FD   max rel gap, EWSAoI analysis vs MC: 17.14 % (finite points: 16/16)
+Strong    VLC-only FD  max rel gap, EWSAoI analysis vs MC: 9.58 % (finite points: 16/16)
+Strong    No relay     max rel gap, EWSAoI analysis vs MC: 8.07 % (finite points: 16/16)
+Strong    UE1 BLER (>1e-5): max rel gap analysis vs MC 63.8 %
+Strong    UE2 BLER (>1e-5): max rel gap analysis vs MC 28.2 %
+[Warning: Graphics acceleration hardware is unavailable. Graphics quality and
+performance might be diminished. See <a
+href="https://www.mathworks.com/support/requirements/matlab-system-requirements.html">MATLAB
+System Requirements</a>.] 
+Saved 6 open figure(s).
